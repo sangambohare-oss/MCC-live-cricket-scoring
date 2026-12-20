@@ -1,0 +1,6 @@
+{
+  "name": "MCC Karutola Cricket",
+  "description": "Live cricket scoring, player statistics, match highlights, team registration, and points table for the MCC Karutola village cricket tournament.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

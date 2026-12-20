@@ -1,0 +1,407 @@
+{
+  "entities": {
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Root metadata for the MCC Karutola village cricket tournament.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Tournament display name."
+        },
+        "season": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20,
+          "description": "Season label (e.g. 2026)."
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Primary cricket ground name."
+        },
+        "defaultOvers": {
+          "type": "integer",
+          "description": "Standard overs per innings."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public visibility flag for spectators."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the tournament creator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "season", "venue", "defaultOvers", "isPublic", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Registered village cricket team participating in MCC Karutola.",
+      "type": "object",
+      "properties": {
+        "tournamentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "shortName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "village": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "captainName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "primaryColor": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "secondaryColor": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "logoType": {
+          "type": "string",
+          "enum": ["image", "crest"]
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "crestIcon": {
+          "type": "string",
+          "enum": ["crown", "flame", "shield", "zap", "trophy", "star", "swords"]
+        },
+        "crestShape": {
+          "type": "string",
+          "enum": ["shield", "hex", "circle", "diamond"]
+        },
+        "playerNames": {
+          "type": "array",
+          "description": "Bounded roster summary (max 15 players)."
+        },
+        "playerCount": {
+          "type": "integer"
+        },
+        "entryStatus": {
+          "type": "string",
+          "enum": ["confirmed", "pending"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["verified", "pending", "unpaid"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["upi", "bank_transfer", "cash"]
+        },
+        "paymentAmount": {
+          "type": "integer"
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "payerName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["tournamentId", "name", "shortName", "village", "captainName", "primaryColor", "secondaryColor", "logoType", "entryStatus", "isPublic", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "A tournament match document with live summary state for real-time score streaming.",
+      "type": "object",
+      "properties": {
+        "tournamentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "matchNumber": {
+          "type": "integer"
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "teamAId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teamBId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "oversLimit": {
+          "type": "integer"
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "scheduledAt": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "live", "completed"]
+        },
+        "tossWinnerId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "tossDecision": {
+          "type": "string",
+          "enum": ["bat", "bowl"]
+        },
+        "resultText": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "winnerTeamId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "stateVersion": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["tournamentId", "matchNumber", "stage", "teamAId", "teamBId", "oversLimit", "venue", "scheduledAt", "status", "isPublic", "ownerId", "createdAt", "updatedAt"]
+    },
+    "BallEvent": {
+      "title": "BallEvent",
+      "description": "Single delivery recorded during a match innings.",
+      "type": "object",
+      "properties": {
+        "tournamentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "matchId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "innings": {
+          "type": "integer"
+        },
+        "seq": {
+          "type": "integer"
+        },
+        "overNumber": {
+          "type": "integer"
+        },
+        "ballInOver": {
+          "type": "integer"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "extras": {
+          "type": "integer"
+        },
+        "extraType": {
+          "type": "string",
+          "enum": ["none", "wide", "noball", "bye", "legbye"]
+        },
+        "isWicket": {
+          "type": "boolean"
+        },
+        "dismissalType": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "strikerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "bowlerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "commentary": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["tournamentId", "matchId", "innings", "seq", "overNumber", "ballInOver", "runs", "extras", "extraType", "isWicket", "strikerName", "bowlerName", "commentary", "isPublic", "ownerId", "createdAt"]
+    },
+    "Highlight": {
+      "title": "Highlight",
+      "description": "Key match highlight card displayed in the highlights feed.",
+      "type": "object",
+      "properties": {
+        "tournamentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "matchId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["six", "four", "wicket", "milestone", "result", "custom"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 90
+        },
+        "description": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "overLabel": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "playerName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "teamShortName": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["tournamentId", "matchId", "category", "title", "description", "isPublic", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Root tournament metadata document."
+    },
+    "/tournaments/{tournamentId}/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Registered village teams and bounded squad player lists."
+    },
+    "/tournaments/{tournamentId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/Match" },
+      "description": "Scheduled, live, and completed matches for MCC Karutola."
+    },
+    "/tournaments/{tournamentId}/matches/{matchId}/balls/{ballId}": {
+      "schema": { "$ref": "#/entities/BallEvent" },
+      "description": "Ball-by-ball delivery subcollection for live score streaming and replay."
+    },
+    "/tournaments/{tournamentId}/highlights/{highlightId}": {
+      "schema": { "$ref": "#/entities/Highlight" },
+      "description": "Match highlights including sixes, fours, wickets, milestones, and results."
+    }
+  }
+}
